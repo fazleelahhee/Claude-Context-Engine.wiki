@@ -51,14 +51,30 @@ uv run python -m pytest --cov=context_engine
 
 All tests should pass before opening a PR.
 
-## Step 4 — Run CCE locally
+## Step 4 — Make your local build available system-wide
+
+`uv sync` puts `cce` inside `.venv`, so it only works via `uv run cce` inside the project folder. To use your local changes from any directory (including other projects on your machine), install it in editable mode:
 
 ```bash
-uv run cce --help
-uv run cce status
+pip install -e /path/to/Claude-Context-Engine
 ```
 
-## Step 5 — Create a branch and make your change
+Now `cce` anywhere on your machine points to your local source. Changes to the code take effect immediately — no reinstall needed.
+
+Verify:
+
+```bash
+cce --version   # works from any directory
+```
+
+## Step 5 — Run CCE during development
+
+```bash
+cce --help      # uses your local source (after editable install above)
+cce status
+```
+
+## Step 6 — Create a branch and make your change
 
 ```bash
 git checkout -b your-feature-name
@@ -66,7 +82,7 @@ git checkout -b your-feature-name
 
 Follow existing code patterns. Run tests before pushing.
 
-## Step 6 — Open a PR
+## Step 7 — Open a PR
 
 Push your branch and open a pull request against `main`. Describe what your PR does and why.
 
